@@ -25,7 +25,7 @@ jobs:
           mapfile -t files < <(git ls-files '*.sh' 'bin/*' | xargs -r file | awk -F: '/shell script/{print $1}')
           [ ${#files[@]} -eq 0 ] && { echo "no shell scripts"; exit 0; }
           shellcheck -S warning "${files[@]}"
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         if: inputs.terraform-fmt
       - name: terraform fmt
         if: inputs.terraform-fmt
